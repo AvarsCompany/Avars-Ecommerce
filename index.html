@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avars</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="shortcut icon" type="x-icon" href="logo/Store-logo.png">
+</head>
+
+<body>
+  <div id="amz-loading">
+  <div class="gate">
+    <div class="leaf left"></div>
+    <div class="leaf right"></div>
+  </div>
+
+  <div class="loading-center">
+    <div class="brand">
+      <img class="brand__logo" src="logo/Store-logo.png" alt="Amazon" />
+      <span class="brand__name">Avars</span>
+    </div>
+    <div class="progress"><span class="progress__bar"></span></div>
+    <div class="hint">Opening your Avars gateway…</div>
+  </div>
+</div>
+  <div class="container">
+    <!--Navbar-->
+    <nav>
+      <div class="logo">
+        <img class="store-icon" src="logo/Store-logo.png" alt="">
+        <h2>Avars</h2>
+      </div>
+
+    
+      <!--  Deliver-To  -->
+      <div class="Deliver-To">
+        <button class="ship-to" id="shipto-btn" type="button">
+          <span class="shipto_line1">Deliver to</span>
+          <span class="shipto_location">
+            <ion-icon class="location" name="location-outline"></ion-icon>
+            <span class="shipto_country" id="current-location">New-york</span>
+          </span>
+        </button>
+      </div>
+      <!-- Modal -->
+      <div class="location-modal" id="locationModal">
+        <div class="modal-content">
+          <span class="close" id="closeModal">&times;</span>
+          <h2>Choose your location</h2>
+
+          <label for="countrySelect" style="display:block; margin:6px 0 8px;">Select country</label>
+          <select id="countrySelect" style="width: 90%; padding: 8px;">
+
+          </select>
+
+          <button id="applyLocation" type="button" style="margin-top:12px;">Apply</button>
+        </div>
+      </div>
+
+      <!--  Search  -->
+      <div class="search">
+        <form class="searchbar" role="search" action="/search" method="get">
+          <div class="searchbar__select">
+            <select name="cat" class="slct" id="cat">
+              <option value="all">All</option>
+              <option value="deals">Deals</option>
+              <option value="electronics">Electronics</option>
+              <option value="fashion">Fashion</option>
+              <option value="home">Home</option>
+              <option value="books">Books</option>
+            </select>
+          </div>
+
+          <!-- Search Input-->
+          <input id="search-amazon" class="search__amazon" name="q" type="search" placeholder="Search Avars">
+
+          <!-- Search button-->
+          <button class="searchbar__submit" type="submit"><ion-icon name="search-sharp"></ion-icon></button>
+
+        </form>
+      </div>
+
+      <!-- Job Settings -->
+      <div class="job-settings">
+        <!-- Language -->
+        <div class="lang-switcher">
+          <button class="lang" id="lang" type="button">
+            <ion-icon name="globe-sharp"></ion-icon>
+            <span class="lang_code">EN</span>
+            <span class="arrow">▼</span>
+          </button>
+          <ul class="lang-menu">
+            <li>EN - English</li><br>
+            <li>FR - Français</li>
+          </ul>
+        </div>
+        <div class="account-wrapper">
+          <a class="account" href="#" id="accountBtn">
+            <span class="account__line1">Hello, sign in</span>
+            <span class="account__line2">Account</span>
+          </a>
+
+          <!-- Dropdown -->
+          <div class="account-dropdown" id="accountDropdown">
+            <p>Access your account :</p>
+            <a href="Login page/Amazon_Sign-in.html" target="_self" class="account-btn">Go to Account</a>
+          </div>
+        </div>
+
+        <!-- Orders -->
+        <a class="orders" href="Return Products page/Return-page.html" target="_self">
+          <span class="orders__line1">Returns</span>
+          <span class="orders__line2">&amp; Orders</span>
+        </a>
+        <!-- basket -->
+        <a class="cart" href="/cart" aria-label="Cart">
+          <ion-icon name="cart-sharp"></ion-icon>
+          <span class="cart__label">Cart</span>
+          <span class="cart__count" data-cart-count="0"></span>
+        </a>
+      </div>
+    </nav>
+    <!-- ===== Mobile Navbar (Amazon Style) ===== -->
+<div class="mobile-nav">
+  <div class="m-left">
+    <button id="openMenu">☰</button>
+    <img src="logo/Store-logo.png" alt="">
+  </div>
+
+  <div class="m-right">
+    <a href="/cart" style="color:white; text-decoration:none; font-size:26px;">
+      <ion-icon name="cart-sharp"></ion-icon>
+    </a>
+  </div>
+</div>
+
+<div class="mobile-search">
+  <input type="text" placeholder="Search Amazon...">
+</div>
+
+<!-- Side Menu -->
+<div class="side-menu" id="sideMenu">
+  <div class="header">Hello, Sign in</div>
+  <a href="#">Deliver to</a>
+  <a href="#">Your Account</a>
+  <a href="#">Orders</a>
+  <a href="#">Language</a>
+  <a href="#">Today's Deals</a>
+  <a href="#">Customer Service</a>
+  <a href="#">Gift Cards</a>
+  <a href="#">Sell</a>
+</div>
+
+    <!-- Mobile nav backdrop (closes menu on click) -->
+    <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
+    <div class="overlay" id="overlay"></div>
+  </div>
+
+  <div class="Auxiliary-elements">
+    <div class="element-left">
+      <button class="menu-btn">☰ All</button>
+    </div>
+    <div class="element-center">
+      <a href="#">Today's Deals</a>
+      <a href="#">Registry</a>
+      <a href="#">Prime Video</a>
+      <a href="#">Gift Cards</a>
+      <a href="#">Customer Service</a>
+      <a href="#">Sell</a>
+    </div>
+  </div>
+
+  <div class="promo-carousel">
+    <canvas id="stars"></canvas>
+      <div class="glass-card">
+    <button class="c-arrow c-prev" aria-label="Previous">‹</button>
+
+    <div class="slides">
+      <!-- SLIDE 1 -->
+      <article class="slide is-active">
+        <img class="big left"  src="pictures/home-img/giraffe.jpg" alt="Giraffe toy">
+        <div class="center">
+          <h2 class="title">Toys for little ones</h2>
+          <div class="thumbs">
+            <img src="pictures/home-img/crab.jpg" alt="Crab toy">
+            <img src="pictures/home-img/airplane.jpg" alt="Duck toy">
+            <img src="pictures/home-img/car.jpg" alt="Mini car">
+          </div>
+        </div>
+        <img class="big right" src="pictures/home-img/camera.jpg" alt="Kids camera">
+      </article>
+
+      <!-- SLIDE 2 -->
+      <article class="slide">
+        <img class="big left"  src="pictures/page 1 products/product19.jpg" alt="Plush toy">
+        <div class="center">
+          <h2 class="title">Outdoor fun</h2>
+          <div class="thumbs">
+            <img src="https://images.unsplash.com/photo-1540573133985-87b6da6d54a9?q=80&w=300&auto=format&fit=crop" alt="Ball">
+            <img src="https://images.unsplash.com/photo-1560072810-1cffb09faf0f?q=80&w=300&auto=format&fit=crop" alt="Kite">
+            <img src="pictures/page 1 products/product21.jpg" alt="Skate">
+          </div>
+        </div>
+        <img class="big right" src="pictures/page 1 products/product20.jpg" alt="Outdoor cam">
+      </article>
+
+      <!-- SLIDE 3 -->
+      <article class="slide">
+        <img class="big left"  src="https://images.unsplash.com/photo-1517423440428-a5a00ad493e8?q=80&w=900&auto=format&fit=crop" alt="Bear toy">
+        <div class="center">
+          <h2 class="title">Creative & learning</h2>
+          <div class="thumbs">
+            <img src="pictures/page 1 products/product24.jpg" alt="Blocks">
+            <img src="pictures/page 1 products/product23.jpg" alt="Puzzle">
+            <img src="https://images.unsplash.com/photo-1560807707-8cc77767d783?q=80&w=300&auto=format&fit=crop" alt="Paint set">
+          </div>
+        </div>
+        <img class="big right" src="pictures/page 1 products/product22.jpg" alt="Learning cam">
+      </article>
+    </div>
+
+    <button class="c-arrow c-next" aria-label="Next">›</button>
+  </div>
+  </div>
+
+  <!-- ===== Feature Cards Row ===== -->
+<section class="feature-grid">
+  <!-- Card 1 -->
+  <article class="feature-card">
+    <h3 class="feature-title">Get your game on</h3>
+    <a class="feature-hero" href="#">
+      <img src="pictures/page 1 products/product1.jpg" alt="Gaming PC">
+    </a>
+    <a class="feature-link" href="#">Shop now</a>
+  </article>
+
+  <!-- Card 2 -->
+  <article class="feature-card">
+    <h3 class="feature-title">Shop for your home essentials</h3>
+    <div class="feature-grid-mini">
+      <a class="mini" href="#">
+        <img src="pictures/page 1 products/product2.jpg" alt="Cleaning Tools">
+        <span>Cleaning Tools</span>
+      </a>
+      <a class="mini" href="#">
+        <img src="pictures/page 1 products/product3.jpg" alt="Home Storage">
+        <span>Home Storage</span>
+      </a>
+      <a class="mini" href="#">
+        <img src="pictures/page 1 products/product4.jpg" alt="Home Decor">
+        <span>Home Decor</span>
+      </a>
+      <a class="mini" href="#">
+        <img src="pictures/page 1 products/product5.jpg" alt="Bedding">
+        <span>Bedding</span>
+      </a>
+    </div>
+    <a class="feature-link" href="#">See more</a>
+  </article>
+
+  <!-- Card 3 -->
+  <article class="feature-card">
+    <h3 class="feature-title">Top categories in Kitchen appliances</h3>
+    <div class="feature-hero inset">
+      <img src="pictures/page 1 products/product6.jpg" alt="Cooker">
+      <span class="thumb-caption">Cooker</span>
+    </div>
+
+    <div class="feature-strip">
+      <a class="mini" href="#">
+        <img src="pictures/page 1 products/product7.jpg" alt="Coffee">
+        <span>Coffee</span>
+      </a>
+      <a class="mini" href="#">
+        <img src="pictures/page 1 products/product8.jpg" alt="Pots and Pans">
+        <span>Pots and Pans</span>
+      </a>
+      <a class="mini" href="#">
+        <img src="pictures/page 1 products/product9.jpg" alt="Kettles">
+        <span>Kettles</span>
+      </a>
+    </div>
+
+    <a class="feature-link" href="#">Shop kitchen appliances</a>
+  </article>
+
+  <!-- Card 4 -->
+  <article class="feature-card">
+    <h3 class="feature-title">Shop Fashion for less</h3>
+    <div class="feature-grid-mini">
+      <a class="mini" href="#">
+        <img src="pictures/page 1 products/product10.jpg" alt="Jeans">
+        <span>Jeans under $50</span>
+      </a>
+      <a class="mini" href="#">
+        <img src="pictures/page 1 products/product11.jpg" alt="Tops">
+        <span>Tops under $25</span>
+      </a>
+      <a class="mini" href="#">
+        <img src="pictures/page 1 products/product12.jpg" alt="Dresses">
+        <span>Dresses under $30</span>
+      </a>
+      <a class="mini" href="#">
+        <img src="pictures/page 1 products/product13.jpg" alt="Shoes">
+        <span>Shoes under $50</span>
+      </a>
+    </div>
+    <a class="feature-link" href="#">Shop all fashion</a>
+  </article>
+</section>
+
+<!-- ===== Promo Banner ===== -->
+<section class="deal-banner">
+  <div class="deal-card">
+    <h2 class="deal-title">Deals on Electronics</h2>
+    <p class="deal-subtitle">Save up to 40% on selected laptops, smartphones, and accessories.</p>
+    <a class="deal-cta" href="#">Shop Electronics Deals</a>
+  </div>
+</section>
+
+<!-- ===== Featured Products ===== -->
+<section class="products">
+  <h3 class="section-title">Featured Products</h3>
+
+  <div class="products-grid">
+    <!-- Product 1 -->
+    <article class="product-card">
+      <a class="product-media" href="#">
+        <img src="pictures/page 1 products/product14.jpg" alt="UltraSlim Laptop Pro">
+      </a>
+      <div class="product-body">
+        <h4 class="product-title">UltraSlim Laptop Pro</h4>
+        <div class="product-meta" aria-label="Rated 4 out of 5 stars">
+          <div class="stars">
+            <ion-icon name="star"></ion-icon>
+            <ion-icon name="star"></ion-icon>
+            <ion-icon name="star"></ion-icon>
+            <ion-icon name="star"></ion-icon>
+            <ion-icon class="empty" name="star-outline"></ion-icon>
+          </div>
+          <span class="reviews">(125)</span>
+        </div>
+        <div class="product-price">$899.99</div>
+        <button class="add-btn" type="button">Add to Cart</button>
+      </div>
+    </article>
+
+    <!-- Product 2 -->
+    <article class="product-card">
+      <a class="product-media" href="#">
+        <img src="pictures/page 1 products/product15.jpg" alt="NovaPhone X2">
+      </a>
+      <div class="product-body">
+        <h4 class="product-title">NovaPhone X2</h4>
+        <div class="product-meta" aria-label="Rated 4.5 out of 5 stars">
+          <div class="stars">
+            <ion-icon name="star"></ion-icon>
+            <ion-icon name="star"></ion-icon>
+            <ion-icon name="star"></ion-icon>
+            <ion-icon name="star"></ion-icon>
+            <ion-icon name="star-half-outline"></ion-icon>
+          </div>
+          <span class="reviews">(88)</span>
+        </div>
+        <div class="product-price">$649.00</div>
+        <button class="add-btn" type="button">Add to Cart</button>
+      </div>
+    </article>
+
+    <!-- Product 3 -->
+    <article class="product-card">
+      <a class="product-media" href="#">
+        <img src="pictures/page 1 products/product16.jpg" alt="AudioBliss Wireless Buds">
+      </a>
+      <div class="product-body">
+        <h4 class="product-title">AudioBliss Wireless Buds</h4>
+        <div class="product-meta" aria-label="Rated 4.5 out of 5 stars">
+          <div class="stars">
+            <ion-icon name="star"></ion-icon>
+            <ion-icon name="star"></ion-icon>
+            <ion-icon name="star"></ion-icon>
+            <ion-icon name="star"></ion-icon>
+            <ion-icon name="star-half-outline"></ion-icon>
+          </div>
+          <span class="reviews">(210)</span>
+        </div>
+        <div class="product-price">$129.50</div>
+        <button class="add-btn" type="button">Add to Cart</button>
+      </div>
+    </article>
+
+    <!-- Product 4 -->
+    <article class="product-card">
+      <a class="product-media" href="#">
+        <img src="pictures/page 1 products/product17.jpg" alt="The Last Horizon Book">
+      </a>
+      <div class="product-body">
+        <h4 class="product-title">The Last Horizon</h4>
+        <div class="product-meta" aria-label="Rated 4 out of 5 stars">
+          <div class="stars">
+            <ion-icon name="star"></ion-icon>
+            <ion-icon name="star"></ion-icon>
+            <ion-icon name="star"></ion-icon>
+            <ion-icon name="star"></ion-icon>
+            <ion-icon class="empty" name="star-outline"></ion-icon>
+          </div>
+          <span class="reviews">(540)</span>
+        </div>
+        <div class="product-price">$14.99</div>
+        <button class="add-btn" type="button">Add to Cart</button>
+      </div>
+    </article>
+
+    <!-- Product 5 -->
+    <article class="product-card">
+      <a class="product-media" href="#">
+        <img src="pictures/page 1 products/product18.jpg" alt="Classic Cotton Tee">
+      </a>
+      <div class="product-body">
+        <h4 class="product-title">Classic Cotton Tee</h4>
+        <div class="product-meta" aria-label="Rated 3.5 out of 5 stars">
+          <div class="stars">
+            <ion-icon name="star"></ion-icon>
+            <ion-icon name="star"></ion-icon>
+            <ion-icon name="star"></ion-icon>
+            <ion-icon name="star-half-outline"></ion-icon>
+            <ion-icon class="empty" name="star-outline"></ion-icon>
+          </div>
+          <span class="reviews">(35)</span>
+        </div>
+        <div class="product-price">$24.99</div>
+        <button class="add-btn" type="button">Add to Cart</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+
+<!-- ===== Cart Modal ===== -->
+<div class="cart-modal" id="cartModal" aria-hidden="true">
+  <div class="cart-backdrop" data-close="cart"></div>
+  <div class="cart-dialog" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <header class="cart-header">
+      <h3 id="cartTitle">Your Cart</h3>
+      <button class="cart-close" type="button" data-close="cart" aria-label="Close">✕</button>
+    </header>
+
+    <div class="cart-body">
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="cartItems"><!-- filled by JS --></tbody>
+      </table>
+    </div>
+
+    <footer class="cart-footer">
+      <div class="cart-total">Total: <span id="cartTotal">$0.00</span></div>
+      <button class="checkout-btn" type="button">Checkout</button>
+    </footer>
+  </div>
+</div>
+
+<!-- ===== Footer ===== -->
+<footer class="site-footer">
+  <a href="#" class="back-to-top">Back to top</a>
+
+  <div class="footer-inner">
+    
+
+    <nav class="footer-col">
+      <h4>Get to Know Us</h4>
+      <ul>
+        <li><a href="#">About Avars</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Investor Relations</a></li>
+      </ul>
+    </nav>
+
+    <nav class="footer-col">
+      <h4>Make Money with Us</h4>
+      <ul>
+        <li><a href="#">Sell products on Avars</a></li>
+        <li><a href="#">Sell on Avars Business</a></li>
+        <li><a href="#">Sell apps on Avars</a></li>
+        <li><a href="#">Become an Affiliate</a></li>
+        <li><a href="#">Advertise Your Products</a></li>
+        <li><a href="#">Self-Publish with Us</a></li>
+      </ul>
+    </nav>
+
+    <nav class="footer-col">
+      <h4>Avars Payment Products</h4>
+      <ul>
+       <li><a href="#">Avars Business Card</a></li>
+       <li><a href="#">Shop with Points</a></li>
+       <li><a href="#">Reload Your Balance</a></li>
+       <li><a href="#">Avars Currency Converter</a></li>
+      </ul>
+    </nav>
+
+    <nav class="footer-col">
+      <h4>Let Us Help You</h4>
+      <ul>
+        <li><a href="#">Avars and COVID-19</a></li>
+        <li><a href="#">Your Account</a></li>
+        <li><a href="#">Your Orders</a></li>
+        <li><a href="#">Shipping Rates &amp; Policies</a></li>
+        <li><a href="#">Returns &amp; Replacements</a></li>
+        <li><a href="#">Help</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+  <div class="fb-left">
+    <a class="brand-chip" href="#">
+      <img class="store-icon" src="logo/Store-logo.png" alt="">
+      <span>Avars</span>
+    </a>
+    <a href="#">Conditions of Use</a>
+    <a href="#">Privacy Notice</a>
+    <a href="#">Your Ads Privacy Choices</a>
+  </div>
+
+  
+
+  <div class="fb-right">
+    <span>© 2025, Shop.com, Inc. or its affiliates</span>
+  </div>
+</div>
+</footer>
+
+  <script src="main.js"></script>
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>

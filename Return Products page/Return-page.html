@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Orders</title>
+    <link rel="stylesheet" href="Page-formats.css">
+    <link rel="shortcut icon" type="x-icon" href="Store-logo.png">
+</head>
+<body>
+     <canvas id="stars"></canvas>
+    <div class="container">
+        <div class="overlay" id="searchOverlay"></div>
+
+      
+
+          <main class="containers">
+    <h1 class="page-title">Return an Item</h1>
+
+    <div class="grid">
+      <!-- left column -->
+      <section class="card step" id="step-track">
+        <div class="card-head">
+          <h2 class="card-title">1. Track your return</h2>
+        </div>
+        <form class="track-form" onsubmit="return false;">
+          <label for="tracking" class="sr-only">Enter tracking / RMA</label>
+          <input id="tracking" name="tracking" type="text" placeholder="e.g. RMA-09345 / 1Z12345…" />
+          <button id="btnTrack" class="btn btn-primary" type="button">Track Status</button>
+        </form>
+
+        <ol class="timeline" aria-label="Return status">
+          <li class="done">Initiated</li>
+          <li>Shipped</li>
+          <li>Received</li>
+          <li>Refunded</li>
+        </ol>
+      </section>
+
+      <aside class="stack">
+        <section class="card">
+          <div class="card-head">
+            <h3 class="card-titles">Guides &amp; Policy</h3>
+          </div>
+          <ul class="list">
+            <li>Returns within <strong>30 days</strong> for most items.</li>
+            <li>Original condition &amp; packaging preferred.</li>
+            <li>Refund to original payment method.</li>
+            <li>Some categories may have special rules.</li>
+          </ul>
+        </section>
+      </aside>
+
+      <!-- step 1 -->
+      <section class="card step" id="step-select">
+        <div class="card-head">
+          <h2 class="card-title">1. Select items to return from your order</h2>
+          <span class="muted">Order #PC-1293</span>
+        </div>
+
+        <div class="items">
+          <label class="item">
+            <input type="checkbox" class="chk-item" />
+            <img src="https://via.placeholder.com/56x56.png?text=IMG" alt="" />
+            <div class="meta">
+              <div class="name">Corduroy Jacket — Khaki</div>
+              <div class="sub">Qty 1 · Delivered 21 Sep 2025</div>
+            </div>
+            <span class="price">$42.90</span>
+          </label>
+
+          <label class="item">
+            <input type="checkbox" class="chk-item" />
+            <img src="https://via.placeholder.com/56x56.png?text=IMG" alt="" />
+            <div class="meta">
+              <div class="name">Cotton T-Shirt — White (M)</div>
+              <div class="sub">Qty 2 · Delivered 21 Sep 2025</div>
+            </div>
+            <span class="price">$18.00</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- step 2 -->
+      <section class="card step" id="step-reason">
+        <div class="card-head">
+          <h2 class="card-title">2. Reason for return</h2>
+        </div>
+        <div class="field">
+          <label for="reason" class="sr-only">Choose a reason</label>
+          <select id="reason">
+            <option value="">Choose reason…</option>
+            <option>Arrived damaged</option>
+            <option>Wrong size / fit</option>
+            <option>Not as described</option>
+            <option>Ordered by mistake</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="notes" class="sr-only">Notes (optional)</label>
+          <textarea id="notes" rows="3" placeholder="Add details to help us improve…"></textarea>
+        </div>
+      </section>
+
+      <!-- step 3 -->
+      <section class="card step" id="step-method">
+        <div class="card-head">
+          <h2 class="card-title">3. How will you send your item?</h2>
+        </div>
+
+        <div class="methods">
+          <label class="radio">
+            <input type="radio" name="method" value="dropoff" checked />
+            <div class="r-body">
+              <div class="r-title">Drop-off at pickup point</div>
+              <div class="r-sub">Free · Label provided after confirmation</div>
+            </div>
+          </label>
+          <label class="radio">
+            <input type="radio" name="method" value="courier" />
+            <div class="r-body">
+              <div class="r-title">Courier pickup</div>
+              <div class="r-sub">$3.50 · We’ll schedule a pickup</div>
+            </div>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="btnSubmit" class="btn btn-primary">Confirm Return</button>
+          <button class="btn btn-ghost" type="button">Cancel</button>
+        </div>
+      </section>
+    </div>
+
+    
+  </main>
+  <footer class="site-footer">
+      <nav>
+        <div class="sr-footer">
+        <a href="#">Conditions of Use</a>
+        <a href="#">Privacy Notice</a>
+        <a href="#">Help</a>
+        <small>© 1996–2025, PrimeCart Inc.</small>
+      </nav>
+    </footer>
+    </div>
+
+    <script src="Amendments.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+</html>
